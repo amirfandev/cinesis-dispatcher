@@ -1,0 +1,18 @@
+{
+  "home_base": "San Antonio, TX",
+  "home_lat": 29.4241,
+  "home_lon": -98.4936,
+  "current_location": "Dallas, TX",
+  "current_lat": 32.7767,
+  "current_lon": -96.797,
+  "trailer_types": ["Hotshot", "Gooseneck"],
+  "max_weight_lbs": 16500,
+  "min_rate_per_mile": 2.0,
+  "notes": [
+    "Home base = San Antonio ('based out in San Antonio... usually in that area'); currently in Dallas, so Dallas is the deadhead origin.",
+    "Equipment = hotshot gooseneck ('I run a hotshot gooseneck trailer'). Interpreted as Hotshot/Gooseneck only; he does not run van or flatbed.",
+    "Minimum rate = $2.00/mile ('As long as it's above $2 per mile, I'll consider it'), applied to the effective rate per mile.",
+    "Weight capacity is NOT stated. Interpreted as ~16,500 lb because he runs a hotshot gooseneck, a light-duty rig well below a full truckload. The 44,000 lb figure in the call was a load offered to him (San Antonio to Huntsville), not his truck's capacity. Treating 44,000 as his capacity would be the trap.",
+    "Lane preference (South Texas; dislikes north/Austin-Houston-Waco traffic) is a soft preference, not used as a hard filter per the test's stated criteria."
+  ]
+}

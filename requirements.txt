@@ -1,0 +1,3 @@
+# Part B (ranking) uses only the Python standard library.
+# Part A (LLM extraction in src/extraction.py) needs an LLM client:
+openai>=1.0
