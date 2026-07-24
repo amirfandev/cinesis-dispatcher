@@ -12,7 +12,7 @@
     "Home base = San Antonio ('based out in San Antonio... usually in that area'); currently in Dallas, so Dallas is the deadhead origin.",
     "Equipment = hotshot gooseneck ('I run a hotshot gooseneck trailer'). Interpreted as Hotshot/Gooseneck only; he does not run van or flatbed.",
     "Minimum rate = $2.00/mile ('As long as it's above $2 per mile, I'll consider it'), applied to the effective rate per mile.",
-    "Weight capacity is NOT stated. Interpreted as ~16,500 lb because he runs a hotshot gooseneck, a light-duty rig well below a full truckload. The 44,000 lb figure in the call was a load offered to him (San Antonio to Huntsville), not his truck's capacity. Treating 44,000 as his capacity would be the trap.",
-    "Lane preference (South Texas; dislikes north/Austin-Houston-Waco traffic) is a soft preference, not used as a hard filter per the test's stated criteria."
+    "Weight capacity is NOT stated. Interpreted as ~16,500 lb because he runs a hotshot gooseneck, a light-duty rig well below a full truckload. The 44,000 lb figure in the call was a load offered to him (San Antonio to Huntsville), not his truck's capacity. Reading it as his capacity would put most of the heavy van freight on the board inside a limit his rig cannot carry.",
+    "Lane preference (South Texas; dislikes the Austin/Houston/Waco traffic to the north) is recorded but not applied as a hard filter. He prefaces it with 'it just depends on the rate', so rate is the thing he actually decides on, and screening lanes out would hide loads he would take."
   ]
 }

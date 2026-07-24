@@ -14,9 +14,9 @@ Driver: Do you have a load board I can access, or do I have to go through you fo
 Driver: How does your pay structure work?
 Driver: I also need to make sure the broker is valid for my factoring company. Some brokers aren't factorable because they don't pay or aren't approved.
 Driver: Who's your factoring company?
-Dispatch: If we've got a load going to the Odessa/Midland area—paying $1,800. Do you want it?
+Dispatch: If we've got a load going to the Odessa/Midland area, paying $1,800. Do you want it?
 Driver: Yeah, I'll take it.
-Driver: I might only run two or three days a week, but I still make good money—like $2,300 to $2,500 going Corpus to Odessa, or $1,800 to $2,000 from San Antonio to Midland. I run a hotshot gooseneck trailer.
+Driver: I might only run two or three days a week, but I still make good money, like $2,300 to $2,500 going Corpus to Odessa, or $1,800 to $2,000 from San Antonio to Midland. I run a hotshot gooseneck trailer.
 Driver: It just depends on the rate. I don't like going north because of Austin, Houston, and Waco traffic. I prefer South Texas lanes like Laredo, Corpus, Rio Grande Valley, Midland, and Odessa.
 Driver: As long as it's above $2 per mile, I'll consider it. I already have enough work that I can skip loads if they're not worth it.
 Dispatch: We've actually booked the most loads in South Texas. We also see a lot going to Ohio, Oregon, Oklahoma, and Florida.
