@@ -30,8 +30,11 @@ dev = [
 Repository = "https://github.com/amirfandev/load-board-matcher"
 
 [tool.setuptools]
-# The package is the src/ directory itself, imported as src.* (python -m src.main).
-packages = ["src"]
+# The packages are the source directories themselves, imported as src.* and evals.*
+# (python -m src.main, python -m evals.run). The eval harness needs no dependency the
+# pipeline does not already have: a live run uses the "llm" extra, and the --rescore and
+# --dry-run paths are standard library plus pydantic.
+packages = ["src", "evals"]
 
 [tool.ruff]
 line-length = 100
