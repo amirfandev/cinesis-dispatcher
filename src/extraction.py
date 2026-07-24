@@ -28,6 +28,13 @@ fixes it immediately or is failing for a reason more retries will not touch, usu
 the fact is not in the transcript. Past the first retry the loop is spending money to
 watch the same failure happen again.
 
+Both prompts carry an explicit license to omit a key the call gives nothing to work from,
+and that carve-out is load bearing rather than a nicety. Without it the instruction to infer
+whatever the driver leaves unsaid is an instruction to fabricate on a call that ends before
+equipment, capacity or rate come up, and the retry then repeats the instruction with the
+missing fields named. `missing_field` would be unreachable on exactly the transcripts it
+exists for, and the pipeline would ship a plausible profile built out of nothing.
+
 The other structural decision is that `extract_profile` takes the completion function as an
 argument. Nothing in the validation, retry or classification logic knows or cares that
 OpenAI exists. That is what makes the interesting paths testable offline with no API key
@@ -63,10 +70,11 @@ Read the raw phone-call transcript between a dispatcher and a truck driver and e
 structured driver profile. The driver speaks naturally and scatters constraints through
 the conversation; some are implied rather than stated.
 
-Return STRICT JSON with exactly these keys:
+Return STRICT JSON using these keys:
 - home_base (string, "City, ST")
 - home_lat (number, -90 to 90) and home_lon (number, -180 to 180): centroid of home city
-- current_location (string)  current_lat (number)  current_lon (number)
+- current_location (string, "City, ST"): where the truck is standing right now
+- current_lat (number, -90 to 90) and current_lon (number, -180 to 180)
 - trailer_types (array of strings, at least one): the equipment the driver runs, named
   the way a load board names it, e.g. ["Reefer", "Dry Van"]
 - max_weight_lbs (number, greater than 0): the capacity of the driver's own equipment
@@ -79,10 +87,20 @@ Use well-known city-centroid coordinates for home_lat/lon and current_lat/lon.
 max_weight_lbs describes what the driver's truck and trailer can legally haul. Weights
 mentioned for specific loads on offer are properties of those loads, not of the driver.
 
-Every key is required and no value may be null. Where the driver does not state something
-outright, infer the most defensible value from what he does say, then record the inference
-and what it rests on in notes. Numbers must be JSON numbers, not strings, and must carry no
-units, currency symbols or thousands separators.
+No value may be null. Where the driver does not state something outright but the call gives
+you something to work from, infer the most defensible value, then record the inference and
+the words it rests on in notes.
+
+Where the call gives you nothing to work from, leave the key out entirely. An omitted key
+comes back as a missing field and sends the call to a human, which is recoverable. An
+invented number is not: it goes straight into a ranking that compares real loads against
+it, and nothing downstream ever questions it. Specifically, do not fill trailer_types when
+no trailer is named, do not fill max_weight_lbs when there is no equipment to infer a
+capacity from, and do not read a factoring fee, a payment term or the price of a load he
+already ran as min_rate_per_mile.
+
+Numbers must be JSON numbers, not strings, and must carry no units, currency symbols or
+thousands separators.
 
 Output JSON only.
 
@@ -101,7 +119,14 @@ VALIDATION ERRORS:
 {errors}
 
 Return the complete JSON object again, corrected. Keep every value that was already
-accepted and change only what the errors above identify. Output JSON only.
+accepted and change only what the errors above identify.
+
+One exception, and it matters more than the rest. If an error says a key is missing and the
+transcript still gives you nothing to base that key on, leave it out again. Repeating the
+omission is the right answer and it is what this prompt is asking for. Filling the hole to
+clear the error turns a recoverable refusal into a number somebody will act on.
+
+Output JSON only.
 """
 
 

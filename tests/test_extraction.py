@@ -15,7 +15,7 @@ import json
 
 import pytest
 
-from src.extraction import EXTRACTION_PROMPT, extract_profile
+from src.extraction import EXTRACTION_PROMPT, RETRY_PROMPT, extract_profile
 from src.schema import FailureKind
 
 TRANSCRIPT = """Dispatcher: Hey Marcus, what have you got going on?
@@ -210,6 +210,42 @@ def test_the_first_prompt_is_the_plain_task_with_no_error_feedback(payloads, scr
 
     assert model.prompts[0] == EXTRACTION_PROMPT.format(transcript=TRANSCRIPT)
     assert "failed validation" not in model.prompts[0]
+
+
+def test_the_prompt_licenses_omitting_a_field_the_call_does_not_support(payloads, scripted):
+    """The instruction that makes `missing_field` reachable at all.
+
+    A prompt that says every key is required and to infer whatever is not stated has told
+    the model to fabricate on a call where equipment, capacity and rate never come up. There
+    is no defensible inference from silence, and the golden set's refusal case grades that
+    exact transcript on producing `missing_field` rather than a plausible number. The prompt
+    has to give the model somewhere to go, so it names the three fields by hand.
+    """
+    prompt = EXTRACTION_PROMPT.format(transcript=TRANSCRIPT)
+
+    assert "leave the key out" in prompt
+    for field in ("trailer_types", "max_weight_lbs", "min_rate_per_mile"):
+        assert field in prompt
+
+
+def test_the_retry_prompt_does_not_demand_that_a_real_hole_be_filled():
+    """Without this the retry is a fabrication engine on the one case that matters.
+
+    The first attempt correctly omits three fields, the gate reports them as missing, and a
+    retry prompt saying "return the complete object, corrected" reads as an instruction to
+    invent all three. The carve-out is what lets a correct refusal survive two attempts, and
+    without it a gated run scores worse than a baseline run on the refusal case for doing
+    the right thing.
+    """
+    assert "leave it out again" in RETRY_PROMPT
+
+
+def test_both_location_strings_are_asked_for_in_the_same_format():
+    """The scorer compares these as exact text after folding case and whitespace, so a
+    format the prompt never states is a check the model cannot be expected to pass."""
+    prompt = EXTRACTION_PROMPT.format(transcript=TRANSCRIPT)
+
+    assert prompt.count('"City, ST"') == 2
 
 
 def test_it_gives_up_cleanly_when_every_attempt_fails(payloads, scripted):
