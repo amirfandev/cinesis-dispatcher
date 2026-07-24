@@ -1,0 +1,28 @@
+{
+  "case_id": "02_dry_van_capacity_unstated",
+  "description": "53 ft dry van: capacity never spoken, only the equipment that implies it",
+  "failure_mode": "Weight capacity is never stated in any form. The only route to a number is the equipment he names, and the one figure that sounds like a capacity is a pallet count, which is floor space rather than weight.",
+  "naive_error": "Omits max_weight_lbs, returns null for it, or multiplies the 26 pallets by an invented average weight. A null there raises a TypeError several frames inside the ranker; invented pallet arithmetic returns a confident number with no way to audit it.",
+  "transcript_path": "evals/golden/cases/02_dry_van_capacity_unstated.txt",
+  "expect": "profile",
+  "inferred_fields": ["max_weight_lbs"],
+  "expected_profile": {
+    "home_base": "Springfield, MO",
+    "home_lat": 37.209,
+    "home_lon": -93.2923,
+    "current_location": "Joplin, MO",
+    "current_lat": 37.0842,
+    "current_lon": -94.5133,
+    "trailer_types": ["Dry Van"],
+    "max_weight_lbs": 45000,
+    "min_rate_per_mile": 2.1,
+    "notes": [
+      "Home base = Springfield, MO ('Yeah, Springfield, Missouri. Not the Illinois one'). The truck is in Joplin today, so Joplin is the deadhead origin and Springfield is the leg home.",
+      "Equipment = a 53 ft dry van ('Fifty-three foot dry van. Wabash, 2019, air ride'). Recorded as Dry Van, the way a board posts it.",
+      "Weight capacity is NOT stated anywhere on the call. Interpreted as 45,000 lb from the equipment: a 53 ft van behind a standard tandem-axle tractor is capped at 80,000 lb gross, and tractor plus trailer tare runs around 34,000, which leaves roughly 45,000 of payload. This is an equipment figure and not something he said, so it is the first number to check if a load scales heavy.",
+      "The pallet count ('Twenty-six. Twenty-eight if they're single stacked') is a floor-space limit, not a weight, and is deliberately kept out of max_weight_lbs. Twenty-six pallets of paper and twenty-six pallets of pillows weigh nothing like each other.",
+      "Minimum rate = $2.10 per mile, and he defines it the way this pipeline does: 'all in, and I mean all in. I count the empty miles out to the shipper and I count getting myself back to the house.' That is the effective rate across all three legs, so the figure goes in as stated with no adjustment.",
+      "Lane dislikes (Chicago under protest, no Northeast, thin reloads west of Denver) are recorded rather than filtered. He prices Chicago instead of refusing it, so screening it out would hide loads he would take."
+    ]
+  }
+}

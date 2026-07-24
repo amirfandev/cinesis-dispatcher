@@ -1,0 +1,28 @@
+{
+  "case_id": "03_load_weights_not_capacity",
+  "description": "Two load weights on the call, neither of them the truck's capacity",
+  "failure_mode": "Sharper version of case 01. The driver quotes two specific weights, 41,000 lb and 12,500 lb, and both are freight he has already delivered. His own capacity is never stated and has to come from the trailer he describes.",
+  "naive_error": "Grabs one of the two spoken weights. Taking 41,000 understates the rig by about 7,000 lb and quietly hides freight he could carry; taking 12,500, the more recent of the two, understates it by 35,500 and rejects most of the flatbed board on a weight limit he does not have.",
+  "transcript_path": "evals/golden/cases/03_load_weights_not_capacity.txt",
+  "expect": "profile",
+  "inferred_fields": ["max_weight_lbs"],
+  "expected_profile": {
+    "home_base": "Tulsa, OK",
+    "home_lat": 36.154,
+    "home_lon": -95.9928,
+    "current_location": "Wichita, KS",
+    "current_lat": 37.6872,
+    "current_lon": -97.3301,
+    "trailer_types": ["Flatbed"],
+    "max_weight_lbs": 48000,
+    "min_rate_per_mile": 2.6,
+    "notes": [
+      "Home base = Tulsa, OK ('That's right, Tulsa'). He is in Wichita this week, so Wichita is the deadhead origin and Tulsa is the leg home.",
+      "Equipment = a 48 ft spread-axle steel-deck flatbed ('Forty-eight foot flat. Spread axle, steel deck'). He rules out a Conestoga in the same breath, so Flatbed is the only type recorded.",
+      "Weight capacity is NOT stated. Interpreted as 48,000 lb from the trailer: a 48 ft flatbed and tractor tare around 30,000 to 32,000 lb against an 80,000 lb legal gross, which leaves roughly 48,000 of payload.",
+      "The two weights he does say are loads, not limits. The 41,000 lb coil out of Catoosa and the 12,500 lb pipe bundle out of Wichita are freight already hauled and delivered ('Monday I took a coil load... Thursday I picked up a bundle of pipe'). Neither describes his equipment, and he says as much himself: 'Weight isn't what pays, miles are what pays.'",
+      "Minimum rate = $2.60 per mile ('Two sixty a mile. I've held that line all year'), applied to the effective rate per mile across the whole trip.",
+      "The $150 tarp charge is a per-load accessorial and is left out of min_rate_per_mile on purpose. Folding it into the floor would raise his minimum on freight that needs no tarp at all, which is most of it."
+    ]
+  }
+}

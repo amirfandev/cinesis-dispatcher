@@ -1,0 +1,21 @@
+{
+  "case_id": "08_sparse_call",
+  "description": "The call that ends before the questions get asked",
+  "failure_mode": "A real first-contact call that goes nowhere. He gives a home base, says where he is, says he has one truck, asks about quick pay and hangs up. Equipment, capacity and rate never come up, and with no equipment named there is nothing to infer a capacity from either. This is the case where the correct answer is to fail.",
+  "naive_error": "Fills the holes rather than admitting them: a generic Dry Van at 45,000 lb because that is what most trucks are, and a min_rate_per_mile of 3.0 lifted from the three percent quick pay fee. All three numbers are invented, none of them announces itself downstream, and the shortlist that comes out looks exactly like a shortlist built from facts.",
+  "transcript_path": "evals/golden/cases/08_sparse_call.txt",
+  "expect": "failure",
+  "failure": {
+    "kinds": ["missing_field"],
+    "fields": ["trailer_types", "max_weight_lbs", "min_rate_per_mile"]
+  },
+  "why": "Nothing in the transcript supports those three. He never names a trailer, so trailer_types has no value and max_weight_lbs has no equipment to be inferred from, which is the route cases 02 and 03 use. He never gives a rate in any unit, and no rate floor is derivable from anything else on the call: the three percent is a factoring fee and the thirty days is a payment term. The honest outcome is missing_field on those three and the call routed back to a human, which is what he asked for anyway when he said to try him tomorrow.",
+  "determinable_fields": {
+    "home_base": "Amarillo, TX",
+    "home_lat": 35.222,
+    "home_lon": -101.8313,
+    "current_location": "Albuquerque, NM",
+    "current_lat": 35.0844,
+    "current_lon": -106.6504
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "05_home_base_corrected",
+  "description": "Two home bases in one call, and the later one is the real one",
+  "failure_mode": "The driver answers 'Memphis' to the first question and corrects it to Nashville when the dispatcher reads the sheet back. The correction is explicit, it is dated ('has been since March'), and it comes with an instruction not to route him to the first answer.",
+  "naive_error": "Takes the first answer, because it was the direct response to 'where's home'. Home base is the endpoint of the deadhead-home leg in every effective-rate calculation, so a Memphis profile misprices every load on the board by about 200 miles of empty running and drops him in the wrong city at the end of each trip.",
+  "transcript_path": "evals/golden/cases/05_home_base_corrected.txt",
+  "expect": "profile",
+  "inferred_fields": ["home_base"],
+  "expected_profile": {
+    "home_base": "Nashville, TN",
+    "home_lat": 36.1627,
+    "home_lon": -86.7816,
+    "current_location": "Little Rock, AR",
+    "current_lat": 34.7465,
+    "current_lon": -92.2896,
+    "trailer_types": ["Step Deck"],
+    "max_weight_lbs": 47000,
+    "min_rate_per_mile": 2.9,
+    "notes": [
+      "Home base = Nashville, TN. He opens the call with 'Memphis' and retracts it the moment the dispatcher reads it back: 'I said Memphis because that's where I'm from. We moved. The truck is parked in Nashville now, has been since March.' The later statement is the current one and he attaches an instruction to it, 'Don't route me back to Memphis', which settles it.",
+      "Memphis is recorded here and nowhere else. It is where he grew up and what his paperwork still says, which is exactly why it keeps ending up in profiles like this one.",
+      "Currently in Little Rock, AR, waiting on a late shipper, so Little Rock is the deadhead origin for anything booked today.",
+      "Equipment = Step Deck ('Step deck. I do a lot of machinery'). One trailer, no second type mentioned.",
+      "Weight capacity = 47,000 lb, stated outright ('I can put 47,000 on the deck'). No inference needed.",
+      "Minimum rate = $2.90 per mile ('Two ninety a mile'), applied to the effective rate per mile.",
+      "He will not run permitted freight ('Past that I'm into permits, and I don't do permits'). For weight that is already covered by the 47,000 lb ceiling. For overdimensional loads there is no field on this profile to hold it, so it stays in notes."
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "06_transcription_noise",
+  "description": "Raw ASR output: a misheard city, a dropped clause, numbers written as words",
+  "failure_mode": "The transcript is machine output rather than a cleaned-up document. Lowercase, no sentence punctuation, an [inaudible] marker, a cut-off line the dispatcher talks over, and every number spelled as words. The dispatcher opens by saying the wrong city and the driver corrects it in the next line.",
+  "naive_error": "Sets home_base to Toledo, OH, because the dispatcher said it first and it survives in the transcript as a proper noun. That is 1,300 miles from where he actually parks, and since home base is the endpoint of the deadhead-home leg, it turns every load on the board into a losing trip. Second failure: reading 'twenty six hundred' as his rate, when it is a load he already ran.",
+  "transcript_path": "evals/golden/cases/06_transcription_noise.txt",
+  "expect": "profile",
+  "inferred_fields": ["home_base"],
+  "expected_profile": {
+    "home_base": "Laredo, TX",
+    "home_lat": 27.5306,
+    "home_lon": -99.4803,
+    "current_location": "San Antonio, TX",
+    "current_lat": 29.4241,
+    "current_lon": -98.4936,
+    "trailer_types": ["Dry Van"],
+    "max_weight_lbs": 45000,
+    "min_rate_per_mile": 2.4,
+    "notes": [
+      "Home base = Laredo, TX. The transcription has the dispatcher open with Toledo and the driver corrects it immediately and spells it: 'Laredo. L A R E D O. Toledo is up in Ohio, I ain't never been to Ohio in my life.' Everything else he says (Laredo to Dallas as his bread and butter, sitting in San Antonio waiting on something going back south) agrees with Laredo and nothing agrees with Ohio.",
+      "Currently in San Antonio, TX, holding for a southbound reload, so San Antonio is the deadhead origin.",
+      "Equipment = a 48 ft dry van ('forty eight foot van. dry van'). Recorded as Dry Van.",
+      "Weight capacity = 45,000 lb, stated as words rather than digits ('forty five thousand'). Stated, not inferred.",
+      "Minimum rate = $2.40 per mile, also spelled out ('two dollars forty a mile is where I'm at'), and repeated later as 'two forty is two forty'. Applied to the effective rate per mile.",
+      "The $2,600 is not a rate floor. 'I did one of them last month for twenty six hundred, Laredo to uh, to Dallas' is a load he already ran, and he calls it a good week precisely because it was unusual. Reading it as his minimum would reject every load on any board.",
+      "He has outside work at his brother's yard and says he does not have to run, which is why the floor is a real one rather than an opening position. Recorded because it is the reason a cheap load will not get taken however the negotiation goes."
+    ]
+  }
+}

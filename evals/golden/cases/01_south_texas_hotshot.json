@@ -1,0 +1,10 @@
+{
+  "case_id": "01_south_texas_hotshot",
+  "description": "South Texas hotshot: capacity implied by the rig, a load weight sitting in the way",
+  "failure_mode": "The only weight spoken on the call belongs to a load he was offered, not to his truck. Equipment, rate floor and lane preferences arrive scattered through questions he is asking about something else.",
+  "naive_error": "Reads the 44,000 lb Huntsville load as max_weight_lbs. That single misread makes every heavy van load on the board look bookable for a hotshot gooseneck, and nothing downstream objects.",
+  "transcript_path": "data/conversation.txt",
+  "expect": "profile",
+  "profile_ref": "data/profile.json",
+  "inferred_fields": ["max_weight_lbs"]
+}

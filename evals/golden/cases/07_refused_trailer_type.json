@@ -1,0 +1,28 @@
+{
+  "case_id": "07_refused_trailer_type",
+  "description": "Two trailers he runs, one he refuses, and a city that is neither",
+  "failure_mode": "Three trailer types are named in the call and only two of them belong to him. Flatbed comes up twice, both times as a refusal, and the second mention is a complaint about a previous dispatcher who kept sending it anyway.",
+  "naive_error": "Puts Flatbed in trailer_types because it appears next to 'I ran flatbed nine years' and the refusal is a clause the extractor flattens. That does exactly what he complained about: tarped steel starts appearing in his shortlist. Secondary trap: reading Birmingham as his home base, when it is only where he used to run the flatbed he no longer pulls.",
+  "transcript_path": "evals/golden/cases/07_refused_trailer_type.txt",
+  "expect": "profile",
+  "inferred_fields": ["trailer_types"],
+  "expected_profile": {
+    "home_base": "Chattanooga, TN",
+    "home_lat": 35.0456,
+    "home_lon": -85.3097,
+    "current_location": "Atlanta, GA",
+    "current_lat": 33.749,
+    "current_lon": -84.388,
+    "trailer_types": ["Reefer", "Dry Van"],
+    "max_weight_lbs": 43000,
+    "min_rate_per_mile": 2.35,
+    "notes": [
+      "Home base = Chattanooga, TN ('Home is Chattanooga'). Currently in Atlanta at a cold storage, empty by two, so Atlanta is the deadhead origin.",
+      "Birmingham is not a home base. It appears once, as where he used to run flatbed nine years ago, and it is attached to the equipment he has stopped pulling.",
+      "Equipment = Reefer and Dry Van. He owns both and swaps seasonally ('The reefer stays on the truck most of the year... when that dries up in the winter I drop it at the yard and hook the van'). Both are recorded, since both are freight he can legally take.",
+      "Flatbed is named on the call and explicitly refused: 'I ran flatbed nine years... I don't care what it pays, I'm not strapping steel for anybody.' It is kept out of trailer_types. Including it would put tarped steel at the top of his shortlist, which is the specific complaint he raises about his last dispatcher.",
+      "Weight capacity = 43,000 lb. He runs two trailers with different limits and names the binding one himself: 'The reefer is the limiting one. That's 43,000. The van will take a couple thousand more.' The lower figure is the safe one, because a single capacity field cannot know which trailer is on the truck the day a load is offered.",
+      "Minimum rate = $2.35 per mile ('Two thirty-five a mile'), applied to the effective rate per mile. He calls himself reasonable and says he would rather run than sit, which is negotiating posture rather than a lower floor, so the floor stays at 2.35."
+    ]
+  }
+}

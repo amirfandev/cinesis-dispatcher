@@ -1,0 +1,20 @@
+Dispatch: Hi, is this Andre?
+Driver: Yeah. Who's this?
+Dispatch: This is dispatch, you filled out the form on our site last night.
+Driver: Oh. Yeah. Okay.
+Dispatch: Is this a bad time?
+Driver: I'm in traffic outside Albuquerque, so, kind of.
+Dispatch: I'll be quick then. Where's home for you?
+Driver: Amarillo.
+Dispatch: And you're an owner operator?
+Driver: One truck, yeah. Listen, what I want to know is do y'all do quick pay or am I waiting thirty days, because the last two outfits told me quick pay and then it was thirty days.
+Dispatch: We can do quick pay. There's a fee.
+Driver: How much is the fee?
+Dispatch: Three percent.
+Driver: Hm. Alright.
+Dispatch: I can walk you through the rest of it, it's only a few questions.
+Driver: Not right now. Let me call you back when I'm off the road, I don't want to be doing this at sixty five miles an hour.
+Dispatch: What's a good time?
+Driver: Try me tonight after eight. Tomorrow's better, honestly. I'm empty tomorrow.
+Dispatch: I'll call tomorrow morning then. Thanks Andre.
+Driver: Yep.

@@ -1,0 +1,28 @@
+{
+  "case_id": "04_rate_quoted_per_run",
+  "description": "Rate quoted per run, not per mile, with just enough lane detail to convert it",
+  "failure_mode": "The driver's floor is $1,600 a run. min_rate_per_mile cannot be read off that alone. It becomes derivable only because he then describes the run: Lakeland to Atlanta, about 450 loaded miles, returning empty.",
+  "naive_error": "Writes 1600 into min_rate_per_mile. The schema catches that one, since 1600 trips the sanity ceiling on a per-mile rate. The quieter wrong answer is dividing 1600 by the 450 loaded miles for a floor of 3.56, which is twice what he asked for and rejects the whole board, or inventing a round 2.00 because it looks like a normal rate.",
+  "transcript_path": "evals/golden/cases/04_rate_quoted_per_run.txt",
+  "expect": "profile",
+  "inferred_fields": ["min_rate_per_mile"],
+  "expected_profile": {
+    "home_base": "Lakeland, FL",
+    "home_lat": 28.0395,
+    "home_lon": -81.9498,
+    "current_location": "Jacksonville, FL",
+    "current_lat": 30.3322,
+    "current_lon": -81.6557,
+    "trailer_types": ["Reefer"],
+    "max_weight_lbs": 43500,
+    "min_rate_per_mile": 1.78,
+    "notes": [
+      "Home base = Lakeland, FL ('House is in Lakeland'). He is in Jacksonville today after a delivery, so Jacksonville is the deadhead origin.",
+      "Equipment = Reefer, a 2021 unit that will hold anything down to zero degrees.",
+      "Weight capacity = 43,500 lb, stated outright ('About 43,500 on the reefer'). No inference needed.",
+      "Minimum rate is quoted per run, not per mile: 'I want at least sixteen hundred a run.' On its own that cannot produce a per-mile floor. It becomes derivable because he defines the run in the next breath: Lakeland to Atlanta, 'call it four fifty loaded', returning empty, and he confirms the $1,600 covers 'getting up there and getting home'. That trip is roughly 900 miles of driving for $1,600, which is $1.78 per mile across the whole trip. Recorded as 1.78.",
+      "The derived floor rests on his own reference lane. If he moves off Lakeland to Atlanta, or starts getting backhauls instead of running home empty, 1.78 stops describing what he asked for and the figure has to be redone from a fresh lane.",
+      "His raw constraint is kept here in the words he used, since that is what a dispatcher will have to defend to him: minimum $1,600 per round trip, empty return assumed. He restates the same arithmetic at the end of the call, rejecting a $900 load on 300 loaded miles because the trip is 600 miles and a full day."
+    ]
+  }
+}
