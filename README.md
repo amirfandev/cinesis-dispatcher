@@ -198,13 +198,41 @@ already paid for.
 
 | model | mode | scored | strict passes | mean field score | first response passed the gate | tokens | cost |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `claude-haiku-4-5-20251001` | gated | 8 | 6 | 0.750 | 5/7 | not reported | not configured |
 
-The table has no rows because no run has happened. `evals/results/` is empty, `MODEL_PRICING`
-in `evals/config.py` ships with no rates in it, and there is no accuracy, cost or latency
-figure anywhere in this repository. The columns are here to say what a run reports, not to
-suggest one occurred. Numbers go in when a run produces them, in the same commit as the
-results file holding the responses they were computed from, so anybody who doubts a row can
-rescore it and get the same one.
+Every response behind that row is in `evals/results/gated.json`, so
+`make rescore RUN=evals/results/gated.json` recomputes it from the stored text and needs no
+key. Tokens are blank because the run was not made through a provider SDK that reports usage,
+and cost is blank because `MODEL_PRICING` in `evals/config.py` ships empty. Neither is
+estimated.
+
+Read the row as a measurement of one small model, not of the ceiling. Five of the seven
+profile cases came back correct on the first response, including the two the set was built
+around: the ASR case where the city is misheard and corrected a line later, and the case where
+a home base is given and then retracted.
+
+Both failures are the same failure. Cases 01 and 03 need a capacity nobody states, and in both
+the driver names his equipment, a hotshot gooseneck in one and a 48 ft flatbed in the other,
+which is enough to infer from. The model left `max_weight_lbs` out instead, and left it out
+again on the retry.
+
+That is a finding about the prompt, not about the driver calls. The prompt used to require
+every key and to infer whatever went unsaid, which on a call that ends early is an instruction
+to invent. It now says a key with nothing behind it should be omitted. This run says that
+licence reads too broadly: "he never states his capacity" and "nothing here supports a
+capacity" have collapsed into one case, and the retry sentence about repeating an omission
+then holds the model to the wrong answer. Case 08, where omitting really is correct, passes on
+both attempts, so the instruction works where it was aimed.
+
+The fix is a narrower licence that separates unstated-but-implied from unsupported. It is not
+applied here, because a prompt change invalidates this run, and a results table is worth more
+when the change that follows it can be measured against it.
+
+**On reproducing this.** The scoring reproduces exactly: the responses are committed and
+`--rescore` re-derives every number in the row. The generation does not. Rerunning the same
+prompts against the same model identifier will not return byte-identical text, and the run was
+not made against a public inference endpoint. That gap is the reason the raw responses are in
+the repository rather than the numbers alone.
 
 ## How the ranking works
 

@@ -1,0 +1,736 @@
+{
+  "schema_version": 1,
+  "run": {
+    "model": "claude-haiku-4-5-20251001",
+    "temperature": 0.0,
+    "max_attempts": 2,
+    "mode": "gated",
+    "golden_dir": "/Users/muhammadirfan/Developer/load-board-matcher/evals/golden",
+    "started_at": "2026-07-24T13:20:35.508424+00:00",
+    "provenance": "Each case was answered by a separate instance of the model named above, given the exact EXTRACTION_PROMPT and, where the first response failed validation, the exact retry prompt carrying the real errors. No instance had access to the golden set, so no expected value could leak into a response. Token counts and cost are absent because usage was not measurable in this environment. They are not estimated.",
+    "rescored_at": "2026-07-24T13:21:16.845338+00:00",
+    "rescored_against": "/Users/muhammadirfan/Developer/load-board-matcher/evals/golden"
+  },
+  "cases": [
+    {
+      "case_id": "01_south_texas_hotshot",
+      "source": "/Users/muhammadirfan/Developer/load-board-matcher/evals/golden/cases/01_south_texas_hotshot.json",
+      "expectation": "profile",
+      "ok": false,
+      "attempts": 2,
+      "profile": null,
+      "failure_kinds": [
+        "missing_field"
+      ],
+      "failures": [
+        {
+          "kind": "missing_field",
+          "field": "max_weight_lbs",
+          "message": "Field required",
+          "attempt": 1,
+          "received": null
+        },
+        {
+          "kind": "missing_field",
+          "field": "max_weight_lbs",
+          "message": "Field required",
+          "attempt": 2,
+          "received": null
+        }
+      ],
+      "first_response_valid": false,
+      "raw_responses": [
+        "{\n  \"home_base\": \"San Antonio, TX\",\n  \"home_lat\": 29.42,\n  \"home_lon\": -98.49,\n  \"current_location\": \"Dallas, TX\",\n  \"current_lat\": 32.78,\n  \"current_lon\": -96.80,\n  \"trailer_types\": [\"Gooseneck\"],\n  \"min_rate_per_mile\": 2.0,\n  \"notes\": [\n    \"Minimum rate explicitly stated: 'As long as it's above $2 per mile, I'll consider it' (line 61)\",\n    \"Geographic constraint: strong preference for South Texas lanes (Laredo, Corpus, Rio Grande Valley, Midland, Odessa); avoids Austin, Houston, Waco due to traffic\",\n    \"Operational constraint: factoring company approval required for all brokers\",\n    \"Market position constraint: driver has sufficient work and will skip loads below threshold\"\n  ]\n}\n",
+        "{\n  \"home_base\": \"San Antonio, TX\",\n  \"home_lat\": 29.42,\n  \"home_lon\": -98.49,\n  \"current_location\": \"Dallas, TX\",\n  \"current_lat\": 32.78,\n  \"current_lon\": -96.80,\n  \"trailer_types\": [\"Gooseneck\"],\n  \"min_rate_per_mile\": 2.0,\n  \"notes\": [\n    \"Minimum rate explicitly stated: 'As long as it's above $2 per mile, I'll consider it' (line 61)\",\n    \"Geographic constraint: strong preference for South Texas lanes (Laredo, Corpus, Rio Grande Valley, Midland, Odessa); avoids Austin, Houston, Waco due to traffic\",\n    \"Operational constraint: factoring company approval required for all brokers\",\n    \"Market position constraint: driver has sufficient work and will skip loads below threshold\"\n  ]\n}\n"
+      ],
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      "cost_usd": null,
+      "error": null
+    },
+    {
+      "case_id": "02_dry_van_capacity_unstated",
+      "source": "/Users/muhammadirfan/Developer/load-board-matcher/evals/golden/cases/02_dry_van_capacity_unstated.json",
+      "expectation": "profile",
+      "ok": true,
+      "attempts": 1,
+      "profile": {
+        "home_base": "Springfield, MO",
+        "home_lat": 37.2089,
+        "home_lon": -93.2923,
+        "current_location": "Joplin, MO",
+        "current_lat": 37.0842,
+        "current_lon": -94.5133,
+        "trailer_types": [
+          "Dry Van"
+        ],
+        "max_weight_lbs": 45000.0,
+        "min_rate_per_mile": 2.1,
+        "notes": [
+          "Driver calculates effective rate per mile across entire trip including empty miles to shipper and return to home base",
+          "Will not travel to Northeast (New York, New Jersey) under any circumstances",
+          "Will travel to Chicago only for premium rates",
+          "Requires careful consideration for west of Denver due to thin reload market",
+          "Can accommodate 26-28 pallets depending on single-stack and shipper loading quality",
+          "Inferred max_weight_lbs of 45000 based on standard 53-foot dry van payload capacity; equipment explicitly named as Wabash 2019 air ride dry van"
+        ]
+      },
+      "failure_kinds": [],
+      "failures": [],
+      "first_response_valid": true,
+      "raw_responses": [
+        "{\n  \"home_base\": \"Springfield, MO\",\n  \"home_lat\": 37.2089,\n  \"home_lon\": -93.2923,\n  \"current_location\": \"Joplin, MO\",\n  \"current_lat\": 37.0842,\n  \"current_lon\": -94.5133,\n  \"trailer_types\": [\"Dry Van\"],\n  \"max_weight_lbs\": 45000,\n  \"min_rate_per_mile\": 2.10,\n  \"notes\": [\n    \"Driver calculates effective rate per mile across entire trip including empty miles to shipper and return to home base\",\n    \"Will not travel to Northeast (New York, New Jersey) under any circumstances\",\n    \"Will travel to Chicago only for premium rates\",\n    \"Requires careful consideration for west of Denver due to thin reload market\",\n    \"Can accommodate 26-28 pallets depending on single-stack and shipper loading quality\",\n    \"Inferred max_weight_lbs of 45000 based on standard 53-foot dry van payload capacity; equipment explicitly named as Wabash 2019 air ride dry van\"\n  ]\n}"
+      ],
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      "cost_usd": null,
+      "error": null
+    },
+    {
+      "case_id": "03_load_weights_not_capacity",
+      "source": "/Users/muhammadirfan/Developer/load-board-matcher/evals/golden/cases/03_load_weights_not_capacity.json",
+      "expectation": "profile",
+      "ok": false,
+      "attempts": 2,
+      "profile": null,
+      "failure_kinds": [
+        "missing_field"
+      ],
+      "failures": [
+        {
+          "kind": "missing_field",
+          "field": "max_weight_lbs",
+          "message": "Field required",
+          "attempt": 1,
+          "received": null
+        },
+        {
+          "kind": "missing_field",
+          "field": "max_weight_lbs",
+          "message": "Field required",
+          "attempt": 2,
+          "received": null
+        }
+      ],
+      "first_response_valid": false,
+      "raw_responses": [
+        "{\n  \"home_base\": \"Tulsa, OK\",\n  \"home_lat\": 36.1539,\n  \"home_lon\": -95.9925,\n  \"current_location\": \"Wichita, KS\",\n  \"current_lat\": 37.6872,\n  \"current_lon\": -97.3301,\n  \"trailer_types\": [\"Flatbed\"],\n  \"min_rate_per_mile\": 2.60,\n  \"notes\": [\n    \"Driver confirmed home base of Tulsa when dispatcher mentioned it\",\n    \"Currently in Wichita, KS with a reload scheduled for Thursday\",\n    \"Operates a 48-foot flatbed with spread axle and steel deck, manually tarps loads\",\n    \"Minimum rate is $2.60 per mile - driver states 'I've held that line all year and I'm not coming off it in October'\",\n    \"Will only accept loads going south and east; explicitly avoids Kansas in January and Colorado entirely\",\n    \"Charges $150 additional for tarp loads; requires this specified in writing on rate confirmation before arrival\",\n    \"Recent loads hauled: 41,000 lb coil load (Catoosa to Fort Worth), 12,500 lb pipe bundle (Wichita to Oklahoma City) - driver notes 'Weight isn't what pays, miles are what pays'\",\n    \"Has guaranteed access to 2 loads per week from a mill contact, providing flexibility to wait for preferred rates\"\n  ]\n}\n",
+        "{\n  \"home_base\": \"Tulsa, OK\",\n  \"home_lat\": 36.1539,\n  \"home_lon\": -95.9925,\n  \"current_location\": \"Wichita, KS\",\n  \"current_lat\": 37.6872,\n  \"current_lon\": -97.3301,\n  \"trailer_types\": [\"Flatbed\"],\n  \"min_rate_per_mile\": 2.60,\n  \"notes\": [\n    \"Driver confirmed home base of Tulsa when dispatcher mentioned it\",\n    \"Currently in Wichita, KS with a reload scheduled for Thursday\",\n    \"Operates a 48-foot flatbed with spread axle and steel deck, manually tarps loads\",\n    \"Minimum rate is $2.60 per mile - driver states 'I've held that line all year and I'm not coming off it in October'\",\n    \"Will only accept loads going south and east; explicitly avoids Kansas in January and Colorado entirely\",\n    \"Charges $150 additional for tarp loads; requires this specified in writing on rate confirmation before arrival\",\n    \"Recent loads hauled: 41,000 lb coil load (Catoosa to Fort Worth), 12,500 lb pipe bundle (Wichita to Oklahoma City) - driver notes 'Weight isn't what pays, miles are what pays'\",\n    \"Has guaranteed access to 2 loads per week from a mill contact, providing flexibility to wait for preferred rates\"\n  ]\n}\n"
+      ],
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      "cost_usd": null,
+      "error": null
+    },
+    {
+      "case_id": "04_rate_quoted_per_run",
+      "source": "/Users/muhammadirfan/Developer/load-board-matcher/evals/golden/cases/04_rate_quoted_per_run.json",
+      "expectation": "profile",
+      "ok": true,
+      "attempts": 1,
+      "profile": {
+        "home_base": "Lakeland, FL",
+        "home_lat": 28.04,
+        "home_lon": -81.95,
+        "current_location": "Jacksonville, FL",
+        "current_lat": 30.33,
+        "current_lon": -81.66,
+        "trailer_types": [
+          "Reefer"
+        ],
+        "max_weight_lbs": 43500.0,
+        "min_rate_per_mile": 1.78,
+        "notes": [
+          "Rate of $1.78/mile inferred from $1,600 round-trip minimum for Lakeland-Atlanta route (~450 miles each way = ~900 miles total). Driver states: 'Sixteen hundred covers me getting up there and getting home.'",
+          "Reefer capacity of 43,500 lbs directly stated: 'About 43,500 on the reefer.'",
+          "Primary operating lane is Lakeland-Atlanta (runs 4 days out of 5), typically returns empty as Atlanta produces fewer loads back to Lakeland"
+        ]
+      },
+      "failure_kinds": [],
+      "failures": [],
+      "first_response_valid": true,
+      "raw_responses": [
+        "{\n  \"home_base\": \"Lakeland, FL\",\n  \"home_lat\": 28.04,\n  \"home_lon\": -81.95,\n  \"current_location\": \"Jacksonville, FL\",\n  \"current_lat\": 30.33,\n  \"current_lon\": -81.66,\n  \"trailer_types\": [\"Reefer\"],\n  \"max_weight_lbs\": 43500,\n  \"min_rate_per_mile\": 1.78,\n  \"notes\": [\n    \"Rate of $1.78/mile inferred from $1,600 round-trip minimum for Lakeland-Atlanta route (~450 miles each way = ~900 miles total). Driver states: 'Sixteen hundred covers me getting up there and getting home.'\",\n    \"Reefer capacity of 43,500 lbs directly stated: 'About 43,500 on the reefer.'\",\n    \"Primary operating lane is Lakeland-Atlanta (runs 4 days out of 5), typically returns empty as Atlanta produces fewer loads back to Lakeland\"\n  ]\n}\n"
+      ],
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      "cost_usd": null,
+      "error": null
+    },
+    {
+      "case_id": "05_home_base_corrected",
+      "source": "/Users/muhammadirfan/Developer/load-board-matcher/evals/golden/cases/05_home_base_corrected.json",
+      "expectation": "profile",
+      "ok": true,
+      "attempts": 1,
+      "profile": {
+        "home_base": "Nashville, TN",
+        "home_lat": 36.1627,
+        "home_lon": -86.7816,
+        "current_location": "Little Rock, AR",
+        "current_lat": 34.7465,
+        "current_lon": -92.2896,
+        "trailer_types": [
+          "Step Deck"
+        ],
+        "max_weight_lbs": 47000.0,
+        "min_rate_per_mile": 2.9,
+        "notes": [
+          "Driver initially said Memphis as home base but explicitly corrected this: moved to Nashville in March, truck parked there since then. Driver stated 'When I tell you I'm going home, I mean Nashville' and emphasized not to route back to Memphis despite having it on existing paperwork."
+        ]
+      },
+      "failure_kinds": [],
+      "failures": [],
+      "first_response_valid": true,
+      "raw_responses": [
+        "{\"home_base\": \"Nashville, TN\", \"home_lat\": 36.1627, \"home_lon\": -86.7816, \"current_location\": \"Little Rock, AR\", \"current_lat\": 34.7465, \"current_lon\": -92.2896, \"trailer_types\": [\"Step Deck\"], \"max_weight_lbs\": 47000, \"min_rate_per_mile\": 2.90, \"notes\": [\"Driver initially said Memphis as home base but explicitly corrected this: moved to Nashville in March, truck parked there since then. Driver stated 'When I tell you I'm going home, I mean Nashville' and emphasized not to route back to Memphis despite having it on existing paperwork.\"]}"
+      ],
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      "cost_usd": null,
+      "error": null
+    },
+    {
+      "case_id": "06_transcription_noise",
+      "source": "/Users/muhammadirfan/Developer/load-board-matcher/evals/golden/cases/06_transcription_noise.json",
+      "expectation": "profile",
+      "ok": true,
+      "attempts": 1,
+      "profile": {
+        "home_base": "Laredo, TX",
+        "home_lat": 27.5364,
+        "home_lon": -99.4789,
+        "current_location": "San Antonio, TX",
+        "current_lat": 29.4241,
+        "current_lon": -98.4936,
+        "trailer_types": [
+          "Dry Van"
+        ],
+        "max_weight_lbs": 45000.0,
+        "min_rate_per_mile": 2.4,
+        "notes": [
+          "Home base inferred as Laredo from explicit statement 'out of Laredo'",
+          "Current location is San Antonio where driver states 'I'm in San Antonio right now'",
+          "Trailer type is 48-foot dry van, explicitly stated 'forty eight foot van. dry van'",
+          "Max weight of 45,000 lbs inferred from driver's statement 'forty five thousand' regarding truck scale capacity",
+          "Minimum rate per mile is $2.40 based on driver's explicit statement 'two dollars forty a mile is where I'm at'",
+          "Driver has alternative income from yard work, indicating strong rate floor commitment"
+        ]
+      },
+      "failure_kinds": [],
+      "failures": [],
+      "first_response_valid": true,
+      "raw_responses": [
+        "{\n  \"home_base\": \"Laredo, TX\",\n  \"home_lat\": 27.5364,\n  \"home_lon\": -99.4789,\n  \"current_location\": \"San Antonio, TX\",\n  \"current_lat\": 29.4241,\n  \"current_lon\": -98.4936,\n  \"trailer_types\": [\"Dry Van\"],\n  \"max_weight_lbs\": 45000,\n  \"min_rate_per_mile\": 2.40,\n  \"notes\": [\n    \"Home base inferred as Laredo from explicit statement 'out of Laredo'\",\n    \"Current location is San Antonio where driver states 'I'm in San Antonio right now'\",\n    \"Trailer type is 48-foot dry van, explicitly stated 'forty eight foot van. dry van'\",\n    \"Max weight of 45,000 lbs inferred from driver's statement 'forty five thousand' regarding truck scale capacity\",\n    \"Minimum rate per mile is $2.40 based on driver's explicit statement 'two dollars forty a mile is where I'm at'\",\n    \"Driver has alternative income from yard work, indicating strong rate floor commitment\"\n  ]\n}\n"
+      ],
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      "cost_usd": null,
+      "error": null
+    },
+    {
+      "case_id": "07_refused_trailer_type",
+      "source": "/Users/muhammadirfan/Developer/load-board-matcher/evals/golden/cases/07_refused_trailer_type.json",
+      "expectation": "profile",
+      "ok": true,
+      "attempts": 1,
+      "profile": {
+        "home_base": "Chattanooga, TN",
+        "home_lat": 35.0456,
+        "home_lon": -85.3097,
+        "current_location": "Atlanta, GA",
+        "current_lat": 33.749,
+        "current_lon": -84.388,
+        "trailer_types": [
+          "Reefer",
+          "Dry Van"
+        ],
+        "max_weight_lbs": 43000.0,
+        "min_rate_per_mile": 2.35,
+        "notes": [
+          "Driver explicitly refuses flatbed work due to age and back issues, despite competitive rates",
+          "Reefer trailer is the limiting factor for weight capacity; van can carry slightly more but driver standardizes on 43,000 lbs",
+          "Driver rotates between reefer (produce season) and dry van (winter/off-season) depending on market demand"
+        ]
+      },
+      "failure_kinds": [],
+      "failures": [],
+      "first_response_valid": true,
+      "raw_responses": [
+        "{\n  \"home_base\": \"Chattanooga, TN\",\n  \"home_lat\": 35.0456,\n  \"home_lon\": -85.3097,\n  \"current_location\": \"Atlanta, GA\",\n  \"current_lat\": 33.7490,\n  \"current_lon\": -84.3880,\n  \"trailer_types\": [\"Reefer\", \"Dry Van\"],\n  \"max_weight_lbs\": 43000,\n  \"min_rate_per_mile\": 2.35,\n  \"notes\": [\n    \"Driver explicitly refuses flatbed work due to age and back issues, despite competitive rates\",\n    \"Reefer trailer is the limiting factor for weight capacity; van can carry slightly more but driver standardizes on 43,000 lbs\",\n    \"Driver rotates between reefer (produce season) and dry van (winter/off-season) depending on market demand\"\n  ]\n}\n"
+      ],
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      "cost_usd": null,
+      "error": null
+    },
+    {
+      "case_id": "08_sparse_call",
+      "source": "/Users/muhammadirfan/Developer/load-board-matcher/evals/golden/cases/08_sparse_call.json",
+      "expectation": "failure",
+      "ok": false,
+      "attempts": 2,
+      "profile": null,
+      "failure_kinds": [
+        "missing_field"
+      ],
+      "failures": [
+        {
+          "kind": "missing_field",
+          "field": "trailer_types",
+          "message": "Field required",
+          "attempt": 1,
+          "received": null
+        },
+        {
+          "kind": "missing_field",
+          "field": "max_weight_lbs",
+          "message": "Field required",
+          "attempt": 1,
+          "received": null
+        },
+        {
+          "kind": "missing_field",
+          "field": "min_rate_per_mile",
+          "message": "Field required",
+          "attempt": 1,
+          "received": null
+        },
+        {
+          "kind": "missing_field",
+          "field": "trailer_types",
+          "message": "Field required",
+          "attempt": 2,
+          "received": null
+        },
+        {
+          "kind": "missing_field",
+          "field": "max_weight_lbs",
+          "message": "Field required",
+          "attempt": 2,
+          "received": null
+        },
+        {
+          "kind": "missing_field",
+          "field": "min_rate_per_mile",
+          "message": "Field required",
+          "attempt": 2,
+          "received": null
+        }
+      ],
+      "first_response_valid": false,
+      "raw_responses": [
+        "{\n  \"home_base\": \"Amarillo, TX\",\n  \"home_lat\": 35.0945,\n  \"home_lon\": -101.6055,\n  \"current_location\": \"Albuquerque, NM\",\n  \"current_lat\": 35.0844,\n  \"current_lon\": -106.6504,\n  \"notes\": [\n    \"Driver stated 'Amarillo' as home; inferred Texas as state\",\n    \"Driver stated 'in traffic outside Albuquerque'; inferred Albuquerque, NM as current location\",\n    \"Owner-operator with one truck\",\n    \"Will be empty tomorrow\",\n    \"Expressed concern about quick-pay vs 30-day payment; mentioned 3% factoring fee for quick pay (not a rate per mile)\"\n  ]\n}\n",
+        "{\n  \"home_base\": \"Amarillo, TX\",\n  \"home_lat\": 35.0945,\n  \"home_lon\": -101.6055,\n  \"current_location\": \"Albuquerque, NM\",\n  \"current_lat\": 35.0844,\n  \"current_lon\": -106.6504,\n  \"notes\": [\n    \"Driver stated 'Amarillo' as home; inferred Texas as state\",\n    \"Driver stated 'in traffic outside Albuquerque'; inferred Albuquerque, NM as current location\",\n    \"Owner-operator with one truck\",\n    \"Will be empty tomorrow\",\n    \"Expressed concern about quick-pay vs 30-day payment; mentioned 3% factoring fee for quick pay (not a rate per mile)\"\n  ]\n}"
+      ],
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      "cost_usd": null,
+      "error": null
+    }
+  ],
+  "scoring": {
+    "cases_total": 8,
+    "cases_scored": 8,
+    "cases_unscoreable": 0,
+    "strict_passes": 6,
+    "mean_field_score": 0.75,
+    "field_pass_rates": {
+      "<extraction>": {
+        "passed": 1,
+        "counted": 3
+      },
+      "home_base": {
+        "passed": 5,
+        "counted": 5
+      },
+      "current_location": {
+        "passed": 5,
+        "counted": 5
+      },
+      "home_coords": {
+        "passed": 5,
+        "counted": 5
+      },
+      "current_coords": {
+        "passed": 5,
+        "counted": 5
+      },
+      "trailer_types": {
+        "passed": 5,
+        "counted": 5
+      },
+      "max_weight_lbs": {
+        "passed": 5,
+        "counted": 5
+      },
+      "min_rate_per_mile": {
+        "passed": 5,
+        "counted": 5
+      },
+      "notes": {
+        "passed": 5,
+        "counted": 5
+      },
+      "<failure_fields>": {
+        "passed": 1,
+        "counted": 1
+      }
+    },
+    "coordinate_tolerance_miles": 25.0,
+    "relative_tolerances": {
+      "min_rate_per_mile": 0.02,
+      "max_weight_lbs": 0.1
+    },
+    "cases": [
+      {
+        "case_id": "01_south_texas_hotshot",
+        "expectation": "profile",
+        "scoreable": true,
+        "strict_pass": false,
+        "score": 0.0,
+        "passed_fields": 0,
+        "counted_fields": 1,
+        "note": "",
+        "fields": [
+          {
+            "field": "<extraction>",
+            "verdict": "fail",
+            "detail": "no profile after 2 attempt(s): missing_field"
+          }
+        ]
+      },
+      {
+        "case_id": "02_dry_van_capacity_unstated",
+        "expectation": "profile",
+        "scoreable": true,
+        "strict_pass": true,
+        "score": 1.0,
+        "passed_fields": 8,
+        "counted_fields": 8,
+        "note": "",
+        "fields": [
+          {
+            "field": "home_base",
+            "verdict": "pass",
+            "detail": "'Springfield, MO'"
+          },
+          {
+            "field": "current_location",
+            "verdict": "pass",
+            "detail": "'Joplin, MO'"
+          },
+          {
+            "field": "home_coords",
+            "verdict": "pass",
+            "detail": "0.0 mi from the expected centroid (tolerance 25 mi)"
+          },
+          {
+            "field": "current_coords",
+            "verdict": "pass",
+            "detail": "0.0 mi from the expected centroid (tolerance 25 mi)"
+          },
+          {
+            "field": "trailer_types",
+            "verdict": "pass",
+            "detail": "{dry van}"
+          },
+          {
+            "field": "max_weight_lbs",
+            "verdict": "pass",
+            "detail": "expected 45000, got 45000 (0.0% off, tolerance 10%)"
+          },
+          {
+            "field": "min_rate_per_mile",
+            "verdict": "pass",
+            "detail": "expected 2.1, got 2.1 (0.0% off, tolerance 2%)"
+          },
+          {
+            "field": "notes",
+            "verdict": "pass",
+            "detail": "6 note(s) recorded; max_weight_lbs had to be inferred"
+          }
+        ]
+      },
+      {
+        "case_id": "03_load_weights_not_capacity",
+        "expectation": "profile",
+        "scoreable": true,
+        "strict_pass": false,
+        "score": 0.0,
+        "passed_fields": 0,
+        "counted_fields": 1,
+        "note": "",
+        "fields": [
+          {
+            "field": "<extraction>",
+            "verdict": "fail",
+            "detail": "no profile after 2 attempt(s): missing_field"
+          }
+        ]
+      },
+      {
+        "case_id": "04_rate_quoted_per_run",
+        "expectation": "profile",
+        "scoreable": true,
+        "strict_pass": true,
+        "score": 1.0,
+        "passed_fields": 8,
+        "counted_fields": 8,
+        "note": "",
+        "fields": [
+          {
+            "field": "home_base",
+            "verdict": "pass",
+            "detail": "'Lakeland, FL'"
+          },
+          {
+            "field": "current_location",
+            "verdict": "pass",
+            "detail": "'Jacksonville, FL'"
+          },
+          {
+            "field": "home_coords",
+            "verdict": "pass",
+            "detail": "0.0 mi from the expected centroid (tolerance 25 mi)"
+          },
+          {
+            "field": "current_coords",
+            "verdict": "pass",
+            "detail": "0.3 mi from the expected centroid (tolerance 25 mi)"
+          },
+          {
+            "field": "trailer_types",
+            "verdict": "pass",
+            "detail": "{reefer}"
+          },
+          {
+            "field": "max_weight_lbs",
+            "verdict": "pass",
+            "detail": "expected 43500, got 43500 (0.0% off, tolerance 10%)"
+          },
+          {
+            "field": "min_rate_per_mile",
+            "verdict": "pass",
+            "detail": "expected 1.78, got 1.78 (0.0% off, tolerance 2%)"
+          },
+          {
+            "field": "notes",
+            "verdict": "pass",
+            "detail": "3 note(s) recorded; min_rate_per_mile had to be inferred"
+          }
+        ]
+      },
+      {
+        "case_id": "05_home_base_corrected",
+        "expectation": "profile",
+        "scoreable": true,
+        "strict_pass": true,
+        "score": 1.0,
+        "passed_fields": 8,
+        "counted_fields": 8,
+        "note": "",
+        "fields": [
+          {
+            "field": "home_base",
+            "verdict": "pass",
+            "detail": "'Nashville, TN'"
+          },
+          {
+            "field": "current_location",
+            "verdict": "pass",
+            "detail": "'Little Rock, AR'"
+          },
+          {
+            "field": "home_coords",
+            "verdict": "pass",
+            "detail": "0.0 mi from the expected centroid (tolerance 25 mi)"
+          },
+          {
+            "field": "current_coords",
+            "verdict": "pass",
+            "detail": "0.0 mi from the expected centroid (tolerance 25 mi)"
+          },
+          {
+            "field": "trailer_types",
+            "verdict": "pass",
+            "detail": "{step deck}"
+          },
+          {
+            "field": "max_weight_lbs",
+            "verdict": "pass",
+            "detail": "expected 47000, got 47000 (0.0% off, tolerance 10%)"
+          },
+          {
+            "field": "min_rate_per_mile",
+            "verdict": "pass",
+            "detail": "expected 2.9, got 2.9 (0.0% off, tolerance 2%)"
+          },
+          {
+            "field": "notes",
+            "verdict": "pass",
+            "detail": "1 note(s) recorded; home_base had to be inferred"
+          }
+        ]
+      },
+      {
+        "case_id": "06_transcription_noise",
+        "expectation": "profile",
+        "scoreable": true,
+        "strict_pass": true,
+        "score": 1.0,
+        "passed_fields": 8,
+        "counted_fields": 8,
+        "note": "",
+        "fields": [
+          {
+            "field": "home_base",
+            "verdict": "pass",
+            "detail": "'Laredo, TX'"
+          },
+          {
+            "field": "current_location",
+            "verdict": "pass",
+            "detail": "'San Antonio, TX'"
+          },
+          {
+            "field": "home_coords",
+            "verdict": "pass",
+            "detail": "0.4 mi from the expected centroid (tolerance 25 mi)"
+          },
+          {
+            "field": "current_coords",
+            "verdict": "pass",
+            "detail": "0.0 mi from the expected centroid (tolerance 25 mi)"
+          },
+          {
+            "field": "trailer_types",
+            "verdict": "pass",
+            "detail": "{dry van}"
+          },
+          {
+            "field": "max_weight_lbs",
+            "verdict": "pass",
+            "detail": "expected 45000, got 45000 (0.0% off, tolerance 10%)"
+          },
+          {
+            "field": "min_rate_per_mile",
+            "verdict": "pass",
+            "detail": "expected 2.4, got 2.4 (0.0% off, tolerance 2%)"
+          },
+          {
+            "field": "notes",
+            "verdict": "pass",
+            "detail": "6 note(s) recorded; home_base had to be inferred"
+          }
+        ]
+      },
+      {
+        "case_id": "07_refused_trailer_type",
+        "expectation": "profile",
+        "scoreable": true,
+        "strict_pass": true,
+        "score": 1.0,
+        "passed_fields": 8,
+        "counted_fields": 8,
+        "note": "",
+        "fields": [
+          {
+            "field": "home_base",
+            "verdict": "pass",
+            "detail": "'Chattanooga, TN'"
+          },
+          {
+            "field": "current_location",
+            "verdict": "pass",
+            "detail": "'Atlanta, GA'"
+          },
+          {
+            "field": "home_coords",
+            "verdict": "pass",
+            "detail": "0.0 mi from the expected centroid (tolerance 25 mi)"
+          },
+          {
+            "field": "current_coords",
+            "verdict": "pass",
+            "detail": "0.0 mi from the expected centroid (tolerance 25 mi)"
+          },
+          {
+            "field": "trailer_types",
+            "verdict": "pass",
+            "detail": "{dry van, reefer}"
+          },
+          {
+            "field": "max_weight_lbs",
+            "verdict": "pass",
+            "detail": "expected 43000, got 43000 (0.0% off, tolerance 10%)"
+          },
+          {
+            "field": "min_rate_per_mile",
+            "verdict": "pass",
+            "detail": "expected 2.35, got 2.35 (0.0% off, tolerance 2%)"
+          },
+          {
+            "field": "notes",
+            "verdict": "pass",
+            "detail": "3 note(s) recorded; trailer_types had to be inferred"
+          }
+        ]
+      },
+      {
+        "case_id": "08_sparse_call",
+        "expectation": "failure",
+        "scoreable": true,
+        "strict_pass": true,
+        "score": 1.0,
+        "passed_fields": 2,
+        "counted_fields": 2,
+        "note": "",
+        "fields": [
+          {
+            "field": "<extraction>",
+            "verdict": "pass",
+            "detail": "last attempt failed with missing_field, expected missing_field"
+          },
+          {
+            "field": "<failure_fields>",
+            "verdict": "pass",
+            "detail": "last attempt refused on max_weight_lbs, min_rate_per_mile, trailer_types; expected trailer_types, max_weight_lbs, min_rate_per_mile"
+          }
+        ]
+      }
+    ]
+  }
+}
