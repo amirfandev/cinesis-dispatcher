@@ -17,6 +17,7 @@ touches the LLM client or its dependencies.
 import argparse
 import csv
 import json
+import math
 import sys
 
 from .models import DriverProfile, Load
@@ -49,6 +50,16 @@ def _num(value: str | None, load_id: str, column: str) -> float | None:
     broker has not set, and the row would be excluded with a reason saying the price was
     absent when it was present and unreadable. So it stops the run instead, naming the row
     and the column, which is the version of this that gets the feed fixed.
+
+    `nan`, `inf` and `1e400` get the same treatment, and they need an explicit check
+    because `float()` accepts all three. There is no schema on this side of the pipeline:
+    the profile has `ExtractedProfile` and the board has nothing, so a NaN that gets past
+    here reaches the ranker unexamined. Every comparison against NaN is False, which
+    inverts both screens at once. `weight_lbs > max_weight_lbs` is False, so an unreadable
+    weight clears any capacity. `erpm < min_rate_per_mile` is False, so an unreadable price
+    clears the rate floor. Then the row sorts on a key that has no order, and the shortlist
+    stops being a function of the board: move the row up the CSV and it moves up the
+    ranking. An infinity is worse behaved still, since it sorts to the top by construction.
     """
     if value is None:
         return None
@@ -58,10 +69,14 @@ def _num(value: str | None, load_id: str, column: str) -> float | None:
     if not text:
         return None
     try:
-        return float(text)
+        number = float(text)
     except ValueError:
         raise InputError(f"load {load_id}: column '{column}' holds {value.strip()!r}, "
                          f"which is not a number") from None
+    if not math.isfinite(number):
+        raise InputError(f"load {load_id}: column '{column}' holds {value.strip()!r}, "
+                         f"which is not a finite number")
+    return number
 
 
 def _text(value: str | None) -> str | None:

@@ -260,6 +260,36 @@ def test_an_unreadable_cell_names_the_row_and_the_column(tmp_path):
     assert "TBD" in str(error.value)
 
 
+@pytest.mark.parametrize("cell", ["nan", "NaN", "inf", "-inf", "Infinity", "1e400"])
+def test_a_non_finite_numeric_cell_stops_the_run(tmp_path, cell):
+    """`float()` accepts every one of these, and there is no schema on this side of the
+    pipeline to catch what gets through. A NaN price clears the rate floor and a NaN weight
+    clears the capacity check, because every comparison against NaN is False. Then the row
+    sorts on a key with no order and the shortlist stops being a function of the board."""
+    path = tmp_path / "loads.csv"
+    path.write_text(HEADER + f"\nL42,Dallas,32.7767,-96.7970,McAllen,26.2034,-98.2300,"
+                             f"{cell},12600,Hotshot\n")
+
+    with pytest.raises(InputError) as error:
+        load_loads(str(path))
+
+    assert "L42" in str(error.value)
+    assert "price" in str(error.value)
+
+
+def test_a_non_finite_weight_cannot_clear_the_capacity_screen(tmp_path, profile_file):
+    """The consequence, stated as its own case. Without the guard this row is eligible on a
+    16,500 lb profile and sorts wherever it happened to sit in the file."""
+    path = tmp_path / "loads.csv"
+    path.write_text(HEADER + "\nL43,Dallas,32.7767,-96.7970,McAllen,26.2034,-98.2300,"
+                             "1700,nan,Hotshot\n")
+
+    with pytest.raises(InputError) as error:
+        load_loads(str(path))
+
+    assert "weight_lbs" in str(error.value)
+
+
 def test_a_board_with_no_load_id_column_is_refused(tmp_path):
     """Every rejection this pipeline reports is addressed by id. Without the column the
     output is a list of complaints about rows nobody can look up."""
