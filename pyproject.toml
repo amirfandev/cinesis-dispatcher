@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "load-board-matcher"
+version = "0.1.0"
+description = "Extracts a structured driver profile from a call transcript, then filters and ranks a freight load board by effective rate per mile."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Irfan" }]
+dependencies = [
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+# The openai client is only needed for live transcript extraction.
+# Filtering and ranking are deterministic and run without it.
+llm = [
+    "openai>=1.0",
+]
+dev = [
+    "pytest",
+    "ruff",
+    "mypy",
+]
+
+[project.urls]
+Repository = "https://github.com/amirfandev/load-board-matcher"
+
+[tool.setuptools]
+# The package is the src/ directory itself, imported as src.* (python -m src.main).
+packages = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # import sorting
+]
+
+[tool.mypy]
+python_version = "3.11"
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+# openai is an optional extra; CI type-checks without it installed.
+module = "openai.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
